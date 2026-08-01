@@ -82,7 +82,7 @@ export default function StudentList({ students, loading, error, onRefresh, onEdi
                 verticalAlign: 'middle'
               }}>{students.length}</span>
             </h2>
-            <p style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: 1 }}>
+            <p style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: 1 }}>
               បញ្ជីសិស្សដែលបានចុះឈ្មោះ
             </p>
           </div>
@@ -112,11 +112,11 @@ export default function StudentList({ students, loading, error, onRefresh, onEdi
             onClick={handleExportPDF}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 6,
-              padding: '6px 14px',
+              padding: '7px 16px',
               borderRadius: 9,
               border: '1.5px solid #e2e8f0',
               background: '#fff',
-              fontSize: '0.78rem', fontWeight: 700, color: '#475569',
+              fontSize: '0.85rem', fontWeight: 700, color: '#475569',
               cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s'
             }}
           >
@@ -158,11 +158,11 @@ export default function StudentList({ students, loading, error, onRefresh, onEdi
             value={genderFilter}
             onChange={(e) => setGenderFilter(e.target.value)}
             style={{
-              padding: '6px 30px 6px 10px',
+              padding: '7px 32px 7px 32px',
               borderRadius: 9,
               border: '1.5px solid #e2e8f0',
               background: '#fff',
-              fontSize: '0.78rem',
+              fontSize: '0.85rem',
               color: '#1e2433',
               outline: 'none',
               fontFamily: 'inherit',
@@ -179,15 +179,15 @@ export default function StudentList({ students, loading, error, onRefresh, onEdi
 
       {/* ── Table ── */}
       <div style={{ overflowX: 'auto' }} ref={tableRef}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
           <thead>
             <tr style={{ background: '#f8fafc', borderBottom: '1px solid #f1f5f9' }}>
               {['No.', 'ID', 'Name / ឈ្មោះ', 'Gender / ភេទ', 'DOB / ថ្ងៃកំណើត', 'Other / ផ្សេងៗ', 'Registered At / ថ្ងៃចុះឈ្មោះ', 'Actions / សកម្មភាព'].map((h) => (
                 <th key={h} style={{
-                  padding: '10px 16px',
+                  padding: '12px 16px',
                   textAlign: h.includes('Actions') ? 'right' : 'left',
                   fontWeight: 700,
-                  fontSize: '0.7rem',
+                  fontSize: '0.85rem',
                   color: '#64748b',
                   letterSpacing: '0.04em',
                   textTransform: 'uppercase',
@@ -257,37 +257,37 @@ export default function StudentList({ students, loading, error, onRefresh, onEdi
                   onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(99,102,241,0.035)'}
                   onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                 >
-                  <td style={{ padding: '10px 16px', color: '#cbd5e1', fontWeight: 600 }}>{index + 1}</td>
+                  <td style={{ padding: '12px 18px', color: '#cbd5e1', fontWeight: 600 }}>{index + 1}</td>
                   <td style={{ padding: '10px 16px' }}>
                     <span style={{
                       display: 'inline-block',
-                      padding: '2px 8px', borderRadius: 6,
+                      padding: '3px 10px', borderRadius: 6,
                       background: '#f1f5f9', fontFamily: 'monospace',
-                      fontSize: '0.73rem', fontWeight: 700, color: '#475569'
+                      fontSize: '0.82rem', fontWeight: 700, color: '#475569'
                     }}>
                       {student.id}
                     </span>
                   </td>
-                  <td style={{ padding: '10px 16px', fontWeight: 700, color: '#1e2433' }}>{student.name}</td>
+                  <td style={{ padding: '12px 18px', fontWeight: 700, color: '#1e2433' }}>{student.name}</td>
                   <td style={{ padding: '10px 16px' }}>
                     {student.gender ? (
                       <span style={{
                         display: 'inline-block',
-                        padding: '3px 10px', borderRadius: 99,
+                        padding: '4px 12px', borderRadius: 99,
                         background: GENDER_BADGE[student.gender]?.bg || '#f1f5f9',
                         color: GENDER_BADGE[student.gender]?.color || '#475569',
-                        fontSize: '0.72rem', fontWeight: 700
+                        fontSize: '0.85rem', fontWeight: 700
                       }}>
                         {student.gender} / {GENDER_BADGE[student.gender]?.label || '—'}
                       </span>
                     ) : '—'}
                   </td>
-                  <td style={{ padding: '10px 16px', color: '#475569', whiteSpace: 'nowrap' }}>{student.dob || '—'}</td>
-                  <td style={{ padding: '10px 16px', color: '#94a3b8', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                  <td style={{ padding: '12px 18px', color: '#475569', whiteSpace: 'nowrap' }}>{student.dob || '—'}</td>
+                  <td style={{ padding: '12px 18px', color: '#94a3b8', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
                     title={student.other}>
                     {student.other || '—'}
                   </td>
-                  <td style={{ padding: '10px 16px', color: '#94a3b8', fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '10px 16px', color: '#94a3b8', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
                     {formatDate(student.timestamp)}
                   </td>
                   <td style={{ padding: '10px 16px', textAlign: 'right' }}>
@@ -297,7 +297,7 @@ export default function StudentList({ students, loading, error, onRefresh, onEdi
                         onClick={() => onEdit(student)}
                         title="Edit / កែប្រែ"
                         style={{
-                          width: 30, height: 30, borderRadius: 8,
+                          width: 32, height: 32, borderRadius: 8,
                           border: '1.5px solid #e2e8f0', background: '#fff',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           color: '#94a3b8', cursor: 'pointer', transition: 'all 0.15s'
@@ -313,7 +313,7 @@ export default function StudentList({ students, loading, error, onRefresh, onEdi
                           e.currentTarget.style.color = '#94a3b8'
                         }}
                       >
-                        <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
                       </button>
@@ -322,7 +322,7 @@ export default function StudentList({ students, loading, error, onRefresh, onEdi
                         onClick={() => setConfirmDelete(student)}
                         title="Delete / លុប"
                         style={{
-                          width: 30, height: 30, borderRadius: 8,
+                          width: 32, height: 32, borderRadius: 8,
                           border: '1.5px solid #e2e8f0', background: '#fff',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           color: '#94a3b8', cursor: 'pointer', transition: 'all 0.15s'
@@ -338,7 +338,7 @@ export default function StudentList({ students, loading, error, onRefresh, onEdi
                           e.currentTarget.style.color = '#94a3b8'
                         }}
                       >
-                        <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                         </svg>
                       </button>
@@ -408,7 +408,7 @@ export default function StudentList({ students, loading, error, onRefresh, onEdi
                   padding: '8px 20px', borderRadius: 10,
                   border: 'none',
                   background: 'linear-gradient(135deg,#dc2626,#e11d48)',
-                  fontWeight: 800, fontSize: '0.8rem', color: '#fff',
+                  fontWeight: 800, fontSize: '1.05rem', color: '#fff',
                   cursor: 'pointer', fontFamily: 'inherit',
                   boxShadow: '0 4px 14px rgba(220,38,38,0.35)'
                 }}

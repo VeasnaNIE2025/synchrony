@@ -6,7 +6,7 @@ const EMPTY_FORM = { id: '', name: '', gender: '', dob: '', other: '' }
 function FieldError({ message }) {
   if (!message) return null
   return (
-    <p style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 5, fontSize: '0.72rem', color: '#dc2626', fontWeight: 600 }}>
+    <p style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 5, fontSize: '0.78rem', color: '#dc2626', fontWeight: 600 }}>
       <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" style={{ flexShrink: 0 }}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.93 5h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 18c-.77 1.33.2 3 1.73 3z" />
       </svg>
@@ -20,9 +20,9 @@ function Label({ htmlFor, children, required }) {
     <label htmlFor={htmlFor} style={{
       display: 'block',
       fontWeight: 700,
-      fontSize: '0.78rem',
+      fontSize: '0.95rem',
       color: '#374151',
-      marginBottom: 4,
+      marginBottom: 5,
       letterSpacing: '0.01em'
     }}>
       {children}
@@ -85,8 +85,8 @@ export default function StudentForm({ onSubmit, onCancel, submitting, editingStu
     borderRadius: 10,
     border: `1.5px solid ${hasError ? '#f87171' : '#e2e8f0'}`,
     background: hasError ? '#fff5f5' : '#fff',
-    padding: '8px 12px',
-    fontSize: '0.82rem',
+    padding: '9px 14px',
+    fontSize: '0.95rem',
     color: '#1e2433',
     outline: 'none',
     fontFamily: 'inherit',
@@ -102,7 +102,7 @@ export default function StudentForm({ onSubmit, onCancel, submitting, editingStu
         <div>
           <Label htmlFor="id">
             Student ID{' '}
-            <span style={{ fontWeight: 400, color: '#94a3b8', fontSize: '0.72rem' }}>
+            <span style={{ fontWeight: 400, color: '#94a3b8', fontSize: '0.78rem' }}>
               (optional / auto)
             </span>
           </Label>
@@ -200,7 +200,7 @@ export default function StudentForm({ onSubmit, onCancel, submitting, editingStu
         flexWrap: 'wrap',
         gap: 8
       }}>
-        <p style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+        <p style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
           Fields marked <span style={{ color: '#ef4444', fontWeight: 700 }}>*</span> are required.
         </p>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -215,7 +215,7 @@ export default function StudentForm({ onSubmit, onCancel, submitting, editingStu
                 borderRadius: 10,
                 border: '1.5px solid #e2e8f0',
                 background: '#fff',
-                fontSize: '0.8rem',
+                fontSize: '0.85rem',
                 fontWeight: 700,
                 color: '#475569',
                 cursor: 'pointer',
@@ -237,7 +237,7 @@ export default function StudentForm({ onSubmit, onCancel, submitting, editingStu
               background: isEditing
                 ? 'linear-gradient(135deg,#f59e0b,#f97316)'
                 : 'linear-gradient(135deg,#6366f1,#8b5cf6)',
-              fontSize: '0.82rem',
+              fontSize: '0.88rem',
               fontWeight: 800,
               color: '#fff',
               cursor: submitting ? 'not-allowed' : 'pointer',

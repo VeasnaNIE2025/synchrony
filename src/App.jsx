@@ -120,7 +120,7 @@ export default function App() {
         borderBottom: '1px solid rgba(99,102,241,0.1)',
         boxShadow: '0 1px 24px rgba(99,102,241,0.08)'
       }}>
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 32px' }}>
           {/* Logo + Title */}
           <div className="flex items-center gap-3">
             <div style={{
@@ -136,10 +136,10 @@ export default function App() {
               </svg>
             </div>
             <div>
-              <h1 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1e2433', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
+              <h1 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1e2433', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
                 Student Registration
               </h1>
-              <p style={{ fontSize: '0.72rem', fontWeight: 600, color: '#8b5cf6', marginTop: 1 }}>
+              <p style={{ fontSize: '0.85rem', fontWeight: 600, color: '#8b5cf6', marginTop: 2 }}>
                 ការចុះឈ្មោះសិស្ស
               </p>
             </div>
@@ -177,12 +177,12 @@ export default function App() {
               {syncing ? (
                 <>
                   <Spinner className="h-3 w-3" style={{ color: '#6366f1' }} />
-                  <span style={{ fontSize: '0.7rem', color: '#6366f1', fontWeight: 600 }}>Syncing…</span>
+                  <span style={{ fontSize: '0.8rem', color: '#6366f1', fontWeight: 600 }}>Syncing…</span>
                 </>
               ) : lastSynced ? (
                 <>
-                  <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#10b981', display: 'inline-block' }} />
-                  <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 500 }}>
+                  <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10b981', display: 'inline-block' }} />
+                  <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 500 }}>
                     {lastSynced.toLocaleTimeString()}
                   </span>
                 </>
@@ -193,7 +193,7 @@ export default function App() {
       </header>
 
       {/* ── Main Content ── */}
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+      <main style={{ display: 'flex', flexDirection: 'column', gap: 24, padding: '24px 32px' }}>
 
         {/* ── Form Card ── */}
         <section className="animate-slide-up glass-card" style={{ borderRadius: 20, overflow: 'hidden' }}>
