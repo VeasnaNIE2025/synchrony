@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import InstallBanner from './components/InstallBanner.jsx'
 import Spinner from './components/Spinner.jsx'
 import StudentForm from './components/StudentForm.jsx'
 import StudentList from './components/StudentList.jsx'
 import { addStudent, deleteStudent, fetchStudents, updateStudent } from './api.js'
+import { useInstallPrompt } from './hooks/useInstallPrompt.js'
 
 const POLL_INTERVAL = 10000
 
@@ -17,6 +19,7 @@ export default function App() {
   const [syncing, setSyncing] = useState(false)
   const toastTimer = useRef(null)
   const pollTimer = useRef(null)
+  const { installable, installed, promptInstall, dismiss } = useInstallPrompt()
 
   const showToast = useCallback((message, type = 'success') => {
     setToast({ message, type })
@@ -188,6 +191,58 @@ export default function App() {
                 </>
               ) : null}
             </div>
+
+            {/* Install button – shown only when PWA is installable & not yet installed */}
+            {installable && !installed && (
+              <button
+                id="header-install-btn"
+                onClick={promptInstall}
+                title="Install app / ដំឡើង app"
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 6,
+                  padding: '6px 14px',
+                  borderRadius: 99,
+                  background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                  border: 'none',
+                  color: '#fff',
+                  fontWeight: 700,
+                  fontSize: '0.78rem',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 14px rgba(99,102,241,0.4)',
+                  transition: 'transform 0.15s, box-shadow 0.15s',
+                  fontFamily: 'inherit',
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.transform = 'scale(1.05)'
+                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(99,102,241,0.55)'
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.transform = 'scale(1)'
+                  e.currentTarget.style.boxShadow = '0 4px 14px rgba(99,102,241,0.4)'
+                }}
+              >
+                <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Install App
+              </button>
+            )}
+
+            {/* Installed badge */}
+            {installed && (
+              <div style={{
+                display: 'flex', alignItems: 'center', gap: 5,
+                padding: '5px 12px',
+                borderRadius: 99,
+                background: 'linear-gradient(135deg, #ede9fe, #ddd6fe)',
+                border: '1px solid #c4b5fd',
+              }}>
+                <svg width="12" height="12" fill="none" stroke="#7c3aed" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#5b21b6' }}>Installed</span>
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -307,6 +362,11 @@ export default function App() {
             </svg>
           </button>
         </div>
+      )}
+
+      {/* ── PWA Install Banner ── */}
+      {installable && !installed && (
+        <InstallBanner onInstall={promptInstall} onDismiss={dismiss} />
       )}
     </div>
   )
