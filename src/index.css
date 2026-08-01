@@ -4,10 +4,11 @@
 
 @layer base {
   html {
-    font-family: 'Inter', 'Kantumruy Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'Kantumruy Pro', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 12px;
   }
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
+    @apply bg-slate-50 text-slate-800 antialiased text-xs;
   }
   select {
     appearance: none;
