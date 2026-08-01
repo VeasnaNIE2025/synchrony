@@ -1,20 +1,13 @@
 import { useMemo, useRef, useState } from 'react'
 import Spinner from './Spinner.jsx'
 
-const GENDER_STYLES = {
-  Male: 'bg-blue-100 text-blue-700',
-  Female: 'bg-pink-100 text-pink-700',
-  Other: 'bg-slate-200 text-slate-600',
+const GENDER_BADGE = {
+  Male:   { bg: '#dbeafe', color: '#1d4ed8', label: 'ប្រុស' },
+  Female: { bg: '#fce7f3', color: '#be185d', label: 'ស្រី' },
+  Other:  { bg: '#f1f5f9', color: '#475569', label: 'ផ្សេង' },
 }
 
-export default function StudentList({
-  students,
-  loading,
-  error,
-  onRefresh,
-  onEdit,
-  onDelete,
-}) {
+export default function StudentList({ students, loading, error, onRefresh, onEdit, onDelete }) {
   const [search, setSearch] = useState('')
   const [genderFilter, setGenderFilter] = useState('')
   const [confirmDelete, setConfirmDelete] = useState(null)
@@ -24,18 +17,14 @@ export default function StudentList({
     const element = tableRef.current
     if (!element) return
     import('html2pdf.js').then(({ default: html2pdf }) => {
-      const opt = {
+      html2pdf().set({
         margin: 0.3,
-        filename:
-          'student-list-' +
-          new Date().toISOString().slice(0, 10) +
-          '.pdf',
+        filename: 'student-list-' + new Date().toISOString().slice(0, 10) + '.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'in', format: 'letter', orientation: 'landscape' },
         pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
-      }
-      html2pdf().set(opt).from(element).save()
+      }).from(element).save()
     })
   }
 
@@ -51,196 +40,305 @@ export default function StudentList({
     })
   }, [students, search, genderFilter])
 
-  function handleDeleteClick(student) {
-    setConfirmDelete(student)
-  }
-
-  function handleDeleteConfirm() {
-    if (!confirmDelete) return
-    onDelete(confirmDelete.id)
-    setConfirmDelete(null)
-  }
-
-  function handleDeleteCancel() {
-    setConfirmDelete(null)
-  }
-
   return (
-    <div className="animate-fade-in overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
-      <div className="flex flex-col gap-4 border-b border-slate-100 bg-gradient-to-r from-indigo-50/70 via-white to-transparent p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-200">
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+    <div
+      className="animate-slide-up glass-card"
+      style={{ borderRadius: 20, overflow: 'hidden' }}
+    >
+      {/* ── Card Header ── */}
+      <div style={{
+        padding: '16px 24px',
+        borderBottom: '1px solid rgba(99,102,241,0.08)',
+        background: 'linear-gradient(135deg, rgba(99,102,241,0.04) 0%, rgba(139,92,246,0.02) 100%)',
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 12
+      }}>
+        {/* Left: Title */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{
+            width: 36, height: 36, borderRadius: 10,
+            background: 'linear-gradient(135deg,#6366f1,#7c3aed)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            boxShadow: '0 4px 12px rgba(99,102,241,0.3)'
+          }}>
+            <svg width="18" height="18" fill="none" stroke="white" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
             </svg>
-          </span>
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              Student List{' '}
-              <span className="ml-1 rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-bold text-indigo-700">
-                {students.length}
-              </span>
-            </h2>
-            <p className="text-xs text-slate-500">បញ្ជីសិស្សដែលបានចុះឈ្មោះ</p>
           </div>
+          <div>
+            <h2 style={{ fontWeight: 800, fontSize: '0.95rem', color: '#1e2433' }}>
+              Student List / បញ្ជីសិស្ស{' '}
+              <span style={{
+                display: 'inline-block',
+                marginLeft: 6, padding: '1px 10px',
+                borderRadius: 99,
+                background: 'rgba(99,102,241,0.12)',
+                color: '#6366f1',
+                fontSize: '0.72rem',
+                fontWeight: 800,
+                verticalAlign: 'middle'
+              }}>{students.length}</span>
+            </h2>
+            <p style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: 1 }}>
+              បញ្ជីសិស្សដែលបានចុះឈ្មោះ
+            </p>
+          </div>
+
+          {/* Refresh */}
           <button
             onClick={onRefresh}
-            title="Refresh list"
-            className="ml-2 rounded-xl border border-slate-200 bg-white p-2 text-slate-500 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-600"
+            title="Refresh / ធ្វើបច្ចុប្បន្នភាព"
+            style={{
+              width: 32, height: 32, borderRadius: 9,
+              border: '1.5px solid #e2e8f0', background: '#fff',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              color: '#94a3b8', cursor: 'pointer', transition: 'all 0.2s',
+              marginLeft: 4
+            }}
           >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M4 4v5h5M20 20v-5h-5M4.58 14a8 8 0 101.42-7.8L4 9"
-              />
+            <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h5M20 20v-5h-5M4.58 14a8 8 0 101.42-7.8L4 9" />
             </svg>
           </button>
         </div>
 
-        <div className="flex flex-col gap-2 sm:flex-row">
+        {/* Right: Controls */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          {/* PDF Export */}
           <button
             onClick={handleExportPDF}
-            title="Export to PDF"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-red-300 hover:bg-red-50 hover:text-red-600"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 6,
+              padding: '6px 14px',
+              borderRadius: 9,
+              border: '1.5px solid #e2e8f0',
+              background: '#fff',
+              fontSize: '0.78rem', fontWeight: 700, color: '#475569',
+              cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s'
+            }}
           >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
             </svg>
             PDF
           </button>
-          <div className="relative">
+
+          {/* Search */}
+          <div style={{ position: 'relative' }}>
             <svg
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
+              style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: '#94a3b8', pointerEvents: 'none' }}
+              width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by name or ID…"
-              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 sm:w-56"
+              placeholder="Search / ស្វែងរក…"
+              style={{
+                padding: '6px 12px 6px 30px',
+                borderRadius: 9,
+                border: '1.5px solid #e2e8f0',
+                background: '#fff',
+                fontSize: '0.78rem',
+                color: '#1e2433',
+                outline: 'none',
+                fontFamily: 'inherit',
+                width: 180
+              }}
             />
           </div>
+
+          {/* Gender Filter */}
           <select
             value={genderFilter}
             onChange={(e) => setGenderFilter(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+            style={{
+              padding: '6px 30px 6px 10px',
+              borderRadius: 9,
+              border: '1.5px solid #e2e8f0',
+              background: '#fff',
+              fontSize: '0.78rem',
+              color: '#1e2433',
+              outline: 'none',
+              fontFamily: 'inherit',
+              cursor: 'pointer'
+            }}
           >
-            <option value="">All genders</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
+            <option value="">All genders / ភេទទាំងអស់</option>
+            <option value="Male">Male / ប្រុស</option>
+            <option value="Female">Female / ស្រី</option>
+            <option value="Other">Other / ផ្សេង</option>
           </select>
         </div>
       </div>
 
-      <div className="overflow-x-auto" ref={tableRef}>
-        <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50/80 text-[11px] uppercase tracking-wider text-slate-500">
-            <tr>
-              <th className="px-5 py-3.5 font-bold">No.</th>
-              <th className="px-5 py-3.5 font-bold">ID</th>
-              <th className="px-5 py-3.5 font-bold">Name</th>
-              <th className="px-5 py-3.5 font-bold">Gender</th>
-              <th className="px-5 py-3.5 font-bold">DOB</th>
-              <th className="px-5 py-3.5 font-bold">Other</th>
-              <th className="px-5 py-3.5 font-bold">Registered At</th>
-              <th className="px-5 py-3.5 font-bold text-right">Actions</th>
+      {/* ── Table ── */}
+      <div style={{ overflowX: 'auto' }} ref={tableRef}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
+          <thead>
+            <tr style={{ background: '#f8fafc', borderBottom: '1px solid #f1f5f9' }}>
+              {['No.', 'ID', 'Name / ឈ្មោះ', 'Gender / ភេទ', 'DOB / ថ្ងៃកំណើត', 'Other / ផ្សេងៗ', 'Registered At / ថ្ងៃចុះឈ្មោះ', 'Actions / សកម្មភាព'].map((h) => (
+                <th key={h} style={{
+                  padding: '10px 16px',
+                  textAlign: h.includes('Actions') ? 'right' : 'left',
+                  fontWeight: 700,
+                  fontSize: '0.7rem',
+                  color: '#64748b',
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  whiteSpace: 'nowrap'
+                }}>
+                  {h}
+                </th>
+              ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody>
             {loading ? (
               <tr>
-                <td colSpan={8} className="px-5 py-14 text-center text-slate-400">
-                  <div className="flex flex-col items-center gap-3">
-                    <Spinner className="h-7 w-7 text-indigo-600" />
-                    <span className="text-sm font-medium">Loading students…</span>
+                <td colSpan={8} style={{ padding: '60px 20px', textAlign: 'center', color: '#94a3b8' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+                    <Spinner style={{ width: 28, height: 28, color: '#6366f1' }} />
+                    <span style={{ fontWeight: 600, fontSize: '0.82rem' }}>Loading… / កំពុងផ្ទុក…</span>
                   </div>
                 </td>
               </tr>
             ) : error ? (
               <tr>
-                <td colSpan={8} className="px-5 py-14 text-center">
-                  <div className="mx-auto flex max-w-sm flex-col items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-5">
-                    <svg className="h-8 w-8 text-red-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <td colSpan={8} style={{ padding: '48px 20px', textAlign: 'center' }}>
+                  <div style={{
+                    display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 10,
+                    background: '#fef2f2', border: '1px solid #fecaca',
+                    borderRadius: 14, padding: '20px 28px'
+                  }}>
+                    <svg width="32" height="32" fill="none" stroke="#ef4444" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.93 5h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 18c-.77 1.33.2 3 1.73 3z" />
                     </svg>
-                    <p className="text-sm font-semibold text-red-700">{error}</p>
+                    <p style={{ color: '#b91c1c', fontWeight: 700, fontSize: '0.82rem', maxWidth: 280 }}>{error}</p>
                     <button
                       onClick={onRefresh}
-                      className="rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white shadow-md transition hover:bg-red-700"
+                      style={{
+                        padding: '7px 20px', borderRadius: 9, border: 'none',
+                        background: '#dc2626', color: '#fff', fontWeight: 700,
+                        fontSize: '0.78rem', cursor: 'pointer', fontFamily: 'inherit'
+                      }}
                     >
-                      Try Again
+                      Try Again / ព្យាយាមម្ដងទៀត
                     </button>
                   </div>
                 </td>
               </tr>
             ) : filtered.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-5 py-14 text-center text-slate-400">
-                  <svg className="mx-auto mb-3 h-10 w-10 text-slate-300" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                <td colSpan={8} style={{ padding: '60px 20px', textAlign: 'center', color: '#94a3b8' }}>
+                  <svg style={{ margin: '0 auto 10px', display: 'block' }} width="40" height="40" fill="none" stroke="#cbd5e1" strokeWidth="1.5" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
                   </svg>
-                  <p className="text-sm font-medium">
+                  <p style={{ fontWeight: 600, fontSize: '0.82rem' }}>
                     {students.length === 0
-                      ? 'No students registered yet.'
-                      : 'No students match your search.'}
+                      ? 'No students yet. / មិនទាន់មានសិស្ស'
+                      : 'No results. / គ្មានលទ្ធផល'}
                   </p>
                 </td>
               </tr>
             ) : (
               filtered.map((student, index) => (
-                <tr key={student.id || index} className="transition hover:bg-indigo-50/40">
-                  <td className="px-5 py-3.5 text-slate-400">{index + 1}</td>
-                  <td className="px-5 py-3.5">
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-600">
+                <tr
+                  key={student.id || index}
+                  style={{
+                    borderBottom: '1px solid #f1f5f9',
+                    transition: 'background 0.15s'
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(99,102,241,0.035)'}
+                  onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                >
+                  <td style={{ padding: '10px 16px', color: '#cbd5e1', fontWeight: 600 }}>{index + 1}</td>
+                  <td style={{ padding: '10px 16px' }}>
+                    <span style={{
+                      display: 'inline-block',
+                      padding: '2px 8px', borderRadius: 6,
+                      background: '#f1f5f9', fontFamily: 'monospace',
+                      fontSize: '0.73rem', fontWeight: 700, color: '#475569'
+                    }}>
                       {student.id}
                     </span>
                   </td>
-                  <td className="px-5 py-3.5 font-semibold text-slate-800">{student.name}</td>
-                  <td className="px-5 py-3.5">
-                    <span
-                      className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold ${
-                        GENDER_STYLES[student.gender] || 'bg-slate-100 text-slate-600'
-                      }`}
-                    >
-                      {student.gender}
-                    </span>
+                  <td style={{ padding: '10px 16px', fontWeight: 700, color: '#1e2433' }}>{student.name}</td>
+                  <td style={{ padding: '10px 16px' }}>
+                    {student.gender ? (
+                      <span style={{
+                        display: 'inline-block',
+                        padding: '3px 10px', borderRadius: 99,
+                        background: GENDER_BADGE[student.gender]?.bg || '#f1f5f9',
+                        color: GENDER_BADGE[student.gender]?.color || '#475569',
+                        fontSize: '0.72rem', fontWeight: 700
+                      }}>
+                        {student.gender} / {GENDER_BADGE[student.gender]?.label || '—'}
+                      </span>
+                    ) : '—'}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-3.5 text-slate-600">{student.dob}</td>
-                  <td className="max-w-[160px] truncate px-5 py-3.5 text-slate-500" title={student.other}>
+                  <td style={{ padding: '10px 16px', color: '#475569', whiteSpace: 'nowrap' }}>{student.dob || '—'}</td>
+                  <td style={{ padding: '10px 16px', color: '#94a3b8', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                    title={student.other}>
                     {student.other || '—'}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-3.5 text-xs text-slate-400">
+                  <td style={{ padding: '10px 16px', color: '#94a3b8', fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
                     {formatDate(student.timestamp)}
                   </td>
-                  <td className="px-5 py-3.5 text-right">
-                    <div className="inline-flex items-center gap-1">
+                  <td style={{ padding: '10px 16px', textAlign: 'right' }}>
+                    <div style={{ display: 'inline-flex', gap: 6 }}>
+                      {/* Edit */}
                       <button
                         onClick={() => onEdit(student)}
-                        title="Edit student"
-                        className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 transition hover:border-amber-300 hover:bg-amber-50 hover:text-amber-600"
+                        title="Edit / កែប្រែ"
+                        style={{
+                          width: 30, height: 30, borderRadius: 8,
+                          border: '1.5px solid #e2e8f0', background: '#fff',
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          color: '#94a3b8', cursor: 'pointer', transition: 'all 0.15s'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.borderColor = '#fbbf24'
+                          e.currentTarget.style.background = '#fffbeb'
+                          e.currentTarget.style.color = '#d97706'
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.borderColor = '#e2e8f0'
+                          e.currentTarget.style.background = '#fff'
+                          e.currentTarget.style.color = '#94a3b8'
+                        }}
                       >
-                        <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
                       </button>
+                      {/* Delete */}
                       <button
-                        onClick={() => handleDeleteClick(student)}
-                        title="Delete student"
-                        className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600"
+                        onClick={() => setConfirmDelete(student)}
+                        title="Delete / លុប"
+                        style={{
+                          width: 30, height: 30, borderRadius: 8,
+                          border: '1.5px solid #e2e8f0', background: '#fff',
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          color: '#94a3b8', cursor: 'pointer', transition: 'all 0.15s'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.borderColor = '#fca5a5'
+                          e.currentTarget.style.background = '#fff5f5'
+                          e.currentTarget.style.color = '#dc2626'
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.borderColor = '#e2e8f0'
+                          e.currentTarget.style.background = '#fff'
+                          e.currentTarget.style.color = '#94a3b8'
+                        }}
                       >
-                        <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                         </svg>
                       </button>
@@ -253,36 +351,69 @@ export default function StudentList({
         </table>
       </div>
 
+      {/* ── Delete Confirm Modal ── */}
       {confirmDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="animate-fade-in mx-4 w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 text-red-600">
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <div style={{
+          position: 'fixed', inset: 0, zIndex: 9999,
+          background: 'rgba(15,23,42,0.45)',
+          backdropFilter: 'blur(6px)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          padding: 16
+        }}>
+          <div className="animate-scale-in" style={{
+            background: '#fff',
+            borderRadius: 20,
+            padding: 28,
+            maxWidth: 380, width: '100%',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.15)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
+              <div style={{
+                width: 44, height: 44, borderRadius: 12,
+                background: '#fef2f2',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <svg width="22" height="22" fill="none" stroke="#dc2626" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                 </svg>
-              </span>
+              </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Delete Student?</h3>
-                <p className="text-xs text-slate-500">
+                <h3 style={{ fontWeight: 800, fontSize: '0.95rem', color: '#0f172a', marginBottom: 6 }}>
+                  Delete Student? / លុបសិស្ស?
+                </h3>
+                <p style={{ fontSize: '0.78rem', color: '#64748b', lineHeight: 1.6 }}>
                   This will permanently remove{' '}
-                  <span className="font-semibold text-slate-700">{confirmDelete.name}</span> (
-                  <span className="font-mono text-xs">{confirmDelete.id}</span>). This action cannot be undone.
+                  <strong style={{ color: '#0f172a' }}>{confirmDelete.name}</strong>{' '}
+                  <span style={{ fontFamily: 'monospace', fontSize: '0.72rem' }}>({confirmDelete.id})</span>.
+                  This action cannot be undone.
                 </p>
               </div>
             </div>
-            <div className="mt-5 flex justify-end gap-2">
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 22 }}>
               <button
-                onClick={handleDeleteCancel}
-                className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+                onClick={() => setConfirmDelete(null)}
+                style={{
+                  padding: '8px 18px', borderRadius: 10,
+                  border: '1.5px solid #e2e8f0', background: '#fff',
+                  fontWeight: 700, fontSize: '0.8rem', color: '#475569',
+                  cursor: 'pointer', fontFamily: 'inherit'
+                }}
               >
-                Cancel
+                Cancel / បោះបង់
               </button>
               <button
-                onClick={handleDeleteConfirm}
-                className="rounded-xl bg-red-600 px-4 py-2 text-sm font-bold text-white shadow-md transition hover:bg-red-700"
+                onClick={() => { onDelete(confirmDelete.id); setConfirmDelete(null) }}
+                style={{
+                  padding: '8px 20px', borderRadius: 10,
+                  border: 'none',
+                  background: 'linear-gradient(135deg,#dc2626,#e11d48)',
+                  fontWeight: 800, fontSize: '0.8rem', color: '#fff',
+                  cursor: 'pointer', fontFamily: 'inherit',
+                  boxShadow: '0 4px 14px rgba(220,38,38,0.35)'
+                }}
               >
-                Delete
+                Delete / លុប
               </button>
             </div>
           </div>
